@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <meta name="description" content="A simple video dubbing website starter. Upload a video, choose a language and connect your own dubbing API.">
+  <title>Dubly — Simple AI Video Dubbing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#home" aria-label="Dubly home"><span class="brand-mark">D</span><span>dubly</span></a>
+    <nav><a href="#how">How it works</a><a href="#features">Features</a></nav>
+    <a class="top-cta" href="#studio">Open studio <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> VIDEO TRANSLATION, MADE SIMPLE</div>
+        <h1>Your videos.<br><span>Every language.</span></h1>
+        <p class="hero-text">Turn one video into a version your audience can understand. Upload a file, choose a language, and send it to your dubbing engine.</p>
+        <div class="hero-points"><span>✓ Simple workflow</span><span>✓ Mobile friendly</span><span>✓ No subscription for this website</span></div>
+      </div>
+      <div class="hero-art" aria-label="Video and language illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="language-card card-left"><span class="flag">🇬🇧</span><span><b>English</b><small>Original</small></span></div>
+        <div class="video-card"><div class="video-top"><span></span><span></span><span></span><i>PREVIEW</i></div><div class="play-circle">▶</div><div class="video-lines"><b></b><span></span></div><div class="video-caption">One story. More voices.</div></div>
+        <div class="language-card card-right"><span class="flag">🇪🇸</span><span><b>Español</b><small>Translated</small></span></div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="studio wrap" id="studio">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE DUBBING STUDIO</div><h2>Start with your video</h2></div>
+        <div class="step-pill"><span>01</span> Add video <i>—</i> <span>02</span> Choose language <i>—</i> <span>03</span> Dub</div>
+      </div>
+      <div class="studio-grid">
+        <div class="panel input-panel">
+          <label class="field-label" for="videoUrl">Video link <span>OPTIONAL</span></label>
+          <div class="url-box"><span class="link-icon">↗</span><input id="videoUrl" type="url" placeholder="Paste a public video URL" autocomplete="url"></div>
+          <div class="or-row"><span></span>OR UPLOAD A FILE<span></span></div>
+          <label class="upload-box" for="videoFile" id="dropZone">
+            <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*">
+            <span class="upload-icon">↑</span><b>Choose a video to upload</b><small>MP4, WebM or MOV · Select a file from your device</small>
+            <span class="file-name" id="fileName">No video selected</span>
+          </label>
+          <video id="videoPreview" class="video-preview" controls hidden></video>
+          <div class="form-row">
+            <div><label class="field-label" for="sourceLanguage">Original language</label><select id="sourceLanguage"><option value="auto">Detect automatically</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="ps">Pashto</option><option value="fa">Persian</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option></select></div>
+            <div><label class="field-label" for="targetLanguage">Dub into</label><select id="targetLanguage"><option value="es">Spanish</option><option value="en">English</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="ps">Pashto</option><option value="fa">Persian</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option></select></div>
+          </div>
+          <div class="form-row last-row">
+            <div><label class="field-label" for="voice">Voice style</label><select id="voice"><option value="natural">Natural</option><option value="bright">Bright</option><option value="calm">Calm</option><option value="deep">Deep</option></select></div>
+            <div><label class="field-label" for="outputFormat">Output</label><select id="outputFormat"><option value="mp4">Video · MP4</option><option value="mp3">Audio · MP3</option></select></div>
+          </div>
+          <button id="dubButton" class="primary-button" type="button">Start dubbing <span>→</span></button>
+          <p class="privacy-note">Your video is not uploaded anywhere until you connect a dubbing service.</p>
+          <div id="statusBox" class="status-box" role="status" aria-live="polite" hidden></div>
+        </div>
+        <aside class="panel side-panel">
+          <div class="side-icon">✦</div><h3>Make your content travel</h3><p>Prepare a translated version of your video for viewers around the world.</p>
+          <div class="side-divider"></div>
+          <div class="mini-feature"><span>01</span><div><b>Choose your source</b><small>Use a video file or a supported video URL.</small></div></div>
+          <div class="mini-feature"><span>02</span><div><b>Pick a language</b><small>Select the language you want to speak to.</small></div></div>
+          <div class="mini-feature"><span>03</span><div><b>Generate your dub</b><small>Your connected processing service returns the finished file.</small></div></div>
+          <div class="free-note"><span>♡</span><div><b>Free website hosting</b><small>This one-page site can be hosted on Vercel's free Hobby plan for personal projects.</small></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how wrap" id="how"><div class="eyebrow">THREE SIMPLE STEPS</div><h2>From one video to a new audience</h2><div class="how-grid"><article><span>01</span><h3>Upload</h3><p>Choose a video from your device or paste a link supported by your dubbing backend.</p></article><article><span>02</span><h3>Choose</h3><p>Select the original language, destination language and preferred voice style.</p></article><article><span>03</span><h3>Download</h3><p>Connect an AI dubbing API to process the video and return the translated version.</p></article></div></section>
+
+    <section class="features wrap" id="features"><div><div class="eyebrow">LIGHTWEIGHT BY DESIGN</div><h2>Only what you need.</h2></div><p>A clean, responsive starter with no account system, no payment page, and no complicated dashboard. Add an AI backend only when you are ready.</p></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">D</span><span>dubly</span></a><span>Simple video dubbing website starter.</span><a href="#studio">Back to studio ↑</a></footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
